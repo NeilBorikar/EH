@@ -1,0 +1,34 @@
+from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.decomposition import PCA
+import matplotlib.pyplot as plt
+
+sentences = [
+    "I love artificial intelligence",
+    "I enjoy studying AI",
+    "The weather is very hot"
+]
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+embeddings = model.encode(sentences)
+
+print("Text Embeddings:")
+print(embeddings)
+
+similarity = cosine_similarity(embeddings)
+
+print("\nSimilarity Matrix:")
+print(similarity)
+
+points = PCA(n_components=2).fit_transform(embeddings)
+
+plt.scatter(points[:, 0], points[:, 1])
+
+for i, sentence in enumerate(sentences):
+    plt.annotate(f"Sentence {i + 1}", points[i])
+
+plt.title("Text Embedding Visualization")
+plt.xlabel("Component 1")
+plt.ylabel("Component 2")
+plt.show()
