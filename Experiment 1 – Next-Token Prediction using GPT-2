@@ -1,0 +1,31 @@
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+tokenizer = AutoTokenizer.from_pretrained("gpt2")
+model = AutoModelForCausalLM.from_pretrained("gpt2")
+
+text = "Artificial Intelligence is"
+
+inputs = tokenizer(text, return_tensors="pt")
+
+with torch.no_grad():
+    output = model(**inputs)
+
+logits = output.logits[:, -1, :]
+probabilities = torch.softmax(logits, dim=-1)
+
+next_token = torch.argmax(probabilities, dim=-1)
+
+print("Next Token:", tokenizer.decode(next_token))
+
+generated = model.generate(
+    **inputs,
+    max_new_tokens=30,
+    do_sample=True,
+    top_k=50,
+    top_p=0.9,
+    temperature=0.8
+)
+
+print("Generated Text:")
+print(tokenizer.decode(generated[0], skip_special_tokens=True))
