@@ -1,0 +1,20 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE documents (
+    id SERIAL PRIMARY KEY,
+    content TEXT,
+    embedding VECTOR(3)
+);
+
+INSERT INTO documents (content, embedding)
+VALUES
+('Artificial Intelligence', '[0.2, 0.5, 0.8]'),
+('Machine Learning', '[0.3, 0.6, 0.7]'),
+('Cooking Food', '[0.9, 0.1, 0.2]');
+
+SELECT
+    content,
+    embedding <=> '[0.2, 0.5, 0.8]' AS distance
+FROM documents
+ORDER BY distance
+LIMIT 2;
