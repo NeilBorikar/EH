@@ -1,0 +1,49 @@
+from google import genai
+from getpass import getpass
+
+api_key = getpass("Enter Gemini API Key: ")
+
+client = genai.Client(api_key=api_key)
+
+prompt = """
+Classify the loan risk using the examples.
+
+Example 1:
+Credit Score: 800
+Income: 90000
+Loan: 100000
+Risk: Low
+
+Example 2:
+Credit Score: 550
+Income: 30000
+Loan: 500000
+Risk: High
+
+Example 3:
+Credit Score: 720
+Income: 70000
+Loan: 200000
+Risk: Low
+
+New Customer:
+Credit Score: 600
+Income: 40000
+Loan: 400000
+
+Analyze:
+1. Credit score
+2. Income
+3. Loan amount
+4. Final risk
+
+Return the result in JSON format.
+Mention that the classification is illustrative.
+"""
+
+response = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents=prompt
+)
+
+print(response.text)
