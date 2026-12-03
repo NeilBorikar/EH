@@ -1,0 +1,37 @@
+routes = {
+    "Route A - Main Corridor": 6,
+    "Route B - Library Corridor": 9,
+    "Route C - Parking Area": 7,
+    "Route D - Sports Ground": 8
+}
+
+print("Candidate Routes:")
+
+for route in routes:
+    print(route)
+
+print("\nRoute Evaluation:")
+
+for route, score in routes.items():
+    print(route, "Score:", score)
+
+remaining = {
+    route: score
+    for route, score in routes.items()
+    if score >= 7
+}
+
+print("\nAfter Pruning:")
+
+for route in remaining:
+    print(route)
+
+print("\nPromising Routes Expanded:")
+
+for route in remaining:
+    print("Analyzing:", route)
+
+best_route = max(remaining, key=remaining.get)
+
+print("\nBest Route:", best_route)
+print("Final Score:", remaining[best_route])
