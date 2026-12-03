@@ -1,0 +1,23 @@
+API_KEY = "12345"
+ACCESS_TOKEN = "abc123"
+
+
+def api_key_auth(key):
+    if key == API_KEY:
+        print("API Key: Access Granted")
+    else:
+        print("API Key: 401 Unauthorized")
+
+
+def oauth_auth(token):
+    if token == ACCESS_TOKEN:
+        print("OAuth: Access Granted")
+    else:
+        print("OAuth: 401 Unauthorized")
+
+
+key = input("Enter API Key: ")
+api_key_auth(key)
+
+token = input("Enter Access Token: ")
+oauth_auth(token)
