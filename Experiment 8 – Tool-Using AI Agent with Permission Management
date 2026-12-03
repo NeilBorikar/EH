@@ -1,0 +1,36 @@
+def calculator():
+    a = 10
+    b = 20
+    print("Result:", a + b)
+
+
+def search():
+    print("Searching for information...")
+
+
+def send_email():
+    print("Email sent successfully!")
+
+
+action = input(
+    "Choose action (calculator/search/email): "
+).lower()
+
+if action == "calculator":
+    calculator()
+
+elif action == "search":
+    search()
+
+elif action == "email":
+    approval = input(
+        "Do you approve sending email? (yes/no): "
+    ).lower()
+
+    if approval == "yes":
+        send_email()
+    else:
+        print("Action cancelled!")
+
+else:
+    print("Invalid action!")
