@@ -1,0 +1,32 @@
+from sentence_transformers import SentenceTransformer, util
+
+documents = [
+    "Python is a programming language",
+    "Tips to improve programming skills",
+    "Machine learning uses data",
+    "Artificial intelligence is growing"
+]
+
+query = "How can I become a better programmer?"
+
+print("Keyword Search:")
+
+keywords = ["python", "programming"]
+
+for doc in documents:
+    if all(word in doc.lower() for word in keywords):
+        print(doc)
+
+print("\nSemantic Search:")
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+doc_vectors = model.encode(documents)
+query_vector = model.encode(query)
+
+scores = util.cos_sim(query_vector, doc_vectors)[0]
+
+best_index = scores.argmax()
+
+print("Best Match:", documents[best_index])
+print("Similarity:", round(scores[best_index].item(), 3))
