@@ -1,0 +1,37 @@
+from google import genai
+from getpass import getpass
+
+api_key = getpass("Enter Gemini API Key: ")
+
+client = genai.Client(api_key=api_key)
+
+basic_prompt = "Explain Machine Learning."
+
+optimized_prompt = """
+Act as an AI teacher.
+Explain Machine Learning to an engineering student.
+
+Include:
+1. Definition
+2. Types
+3. Applications
+
+Use simple English and bullet points.
+Keep the answer below 100 words.
+"""
+
+basic = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents=basic_prompt
+)
+
+optimized = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents=optimized_prompt
+)
+
+print("Basic Prompt Result:")
+print(basic.text)
+
+print("\nOptimized Prompt Result:")
+print(optimized.text)
