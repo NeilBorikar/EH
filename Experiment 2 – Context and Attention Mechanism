@@ -1,0 +1,45 @@
+import numpy as np
+
+words = ["The", "student", "submitted", "the", "assignment"]
+
+Q = np.array([
+    [1, 0],
+    [0, 1],
+    [1, 1],
+    [0, 1],
+    [1, 0]
+])
+
+K = np.array([
+    [1, 0],
+    [0, 1],
+    [1, 1],
+    [0, 1],
+    [1, 0]
+])
+
+V = np.array([
+    [1, 0],
+    [0, 1],
+    [1, 1],
+    [0, 1],
+    [1, 0]
+])
+
+scores = Q @ K.T / np.sqrt(K.shape[1])
+
+attention_weights = np.exp(scores)
+attention_weights = attention_weights / attention_weights.sum(
+    axis=1, keepdims=True
+)
+
+attention_output = attention_weights @ V
+
+print("Attention Weights:")
+print(np.round(attention_weights, 3))
+
+print("\nAttention Output:")
+print(np.round(attention_output, 3))
+
+print("\nAttention for 'assignment':")
+print(attention_weights[-1])
