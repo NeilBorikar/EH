@@ -1,0 +1,52 @@
+from google import genai
+from getpass import getpass
+
+api_key = getpass("Enter Gemini API Key: ")
+
+client = genai.Client(api_key=api_key)
+
+question = "A customer has a credit score of 760."
+
+initial = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents=f"""
+    Answer the following question:
+    {question}
+
+    Explain what can be inferred from the credit score.
+    """
+)
+
+print("Initial Response:")
+print(initial.text)
+
+verification = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents=f"""
+    Question: {question}
+
+    Response: {initial.text}
+
+    Verify whether the response matches the given information.
+    Identify factual errors and unsupported claims.
+    """
+)
+
+print("\nVerification:")
+print(verification.text)
+
+correction = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents=f"""
+    Original response: {initial.text}
+
+    Verification: {verification.text}
+
+    Critique the original response and generate a corrected answer.
+    Use only the information provided.
+    Mention any missing information.
+    """
+)
+
+print("\nCorrected Response:")
+print(correction.text)
