@@ -1,0 +1,21 @@
+Experiment 11 – API Requests and Responses using Postmanimport requests
+
+get_url = "https://jsonplaceholder.typicode.com/posts/1"
+
+get_response = requests.get(get_url)
+
+print("GET Status:", get_response.status_code)
+print("GET Data:", get_response.json())
+
+post_url = "https://jsonplaceholder.typicode.com/posts"
+
+data = {
+    "title": "AI Experiment",
+    "body": "Learning API Requests",
+    "userId": 1
+}
+
+post_response = requests.post(post_url, json=data)
+
+print("\nPOST Status:", post_response.status_code)
+print("POST Data:", post_response.json())
